@@ -35,3 +35,10 @@ Working on `sixfive`
 `make qemu` to compile
 
 Ctrl + A then release and press X to exit `qemu` if you want to just kill the kernel
+
+### 7:01pm 
+
+Naive `sixfive` is mostly working but for some reason I can't read the last line of the file? 
+
+### 7:09pm 
+`sixfive` updated to use `strchr`

@@ -3,21 +3,6 @@
 #include "user/user.h"
 
 int
-is_delimiter(char c) { 
-
-    char delimiters[] = { '-', '\r', '\t', '\n', '.', '/', '\0' }; 
-
-    for (int i = 0; i <= sizeof delimiters; i++) { 
-        if (c == delimiters[i]) { 
-            return 1; 
-        } 
-    }
-
-    return 0;  
-}
-
-
-int
 main(int argc, char* argv[])
 {
 
@@ -41,28 +26,21 @@ main(int argc, char* argv[])
     int n;
 
     while ((n = read(fd, buf, sizeof(buf))) > 0) { 
-        printf("hello");
 
         int s = 0; 
-        for (int i = 0; i < sizeof(buf); i++) { 
+        for (int i = 0; i < n; i++) { 
             
-            if (! is_delimiter(buf[i])) { 
+            if (! strchr("-\r\t\n./", buf[i])) { 
                 continue; 
             }
             
-            
-            // Potential end of stirng 
-            buf[i] = '\0'; 
-
-            if (is_delimiter(buf[s])) { 
+            if (strchr("-\r\t\n./", buf[s])) { 
                 s = i + 1; 
                 continue; 
             }
 
             // Numeric string to inspect
             int val = atoi(&buf[s]); 
-            printf("hi");
-
             if (val % 5 == 0 || val % 6 == 0) {
                 printf("%d\n", val); 
             }
