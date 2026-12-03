@@ -5,7 +5,7 @@
 
 
 int
-main(int argc, char* argv)
+main(int argc, char* argv[])
 {
 
     if (argc != 2) { 
@@ -13,13 +13,11 @@ main(int argc, char* argv)
         exit(1); 
     }
 
-    int fd = open(&argv[1], O_RDONLY); 
+    int fd = open(argv[1], O_RDONLY); 
     if (fd < 0) { 
         fprintf(2, "could not open file"); 
         exit(1); 
     }
-
-
 
     close(fd);
 
