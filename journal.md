@@ -20,3 +20,18 @@ In the Makefile, update  `UPROGS` to mention `sleep`
 Read and validate `argv`, `argc`. 
 
 _Useful things_: `user.h` has the interfaces available (kernel has separate internal interfaces which userland program shouldn't use), `grep -Rn` to look for lines in codebase. 
+
+
+# 2026-12-03 Thu
+### 5:29pm 
+Working on `sixfive`
+
+`user.h` contains basic functions/syscalls available to an application level program. 
+
+`grep -Rn <string>` recursively search current folder to look for matches to `<string>`  
+
+
+### `sixfive`
+`make qemu` to compile
+
+Ctrl + A then release and press X to exit `qemu` if you want to just kill the kernel
