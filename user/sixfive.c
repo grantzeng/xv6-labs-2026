@@ -6,52 +6,38 @@ int
 main(int argc, char* argv[])
 {
 
-    if (argc != 2) { 
-        fprintf(2, "usage: sixfive <file_path>\n"); 
-        exit(1); 
+    int fd; 
+    switch (argc) {
+        case 1: 
+            fd = 0; 
+            break; 
+        case 2: 
+            fd = open(argv[1], O_RDONLY); 
+            if (fd < 0) { 
+                fprintf(2, "sixfive: could not read file"); 
+                exit(1); 
+            }
+            break; 
+        default: 
+            fprintf(2, "usage: sixfive (<file_path>)?"); 
+            exit(0); 
     }
 
-    int fd = open(argv[1], O_RDONLY); 
-    if (fd < 0) { 
-        fprintf(2, "could not open file"); 
-        exit(1); 
-    }  
-    
     /*
-        Naive solution: 
-        - Does not handle if number is > 512 bytes
-        - Does not handle if number is split between reads
+        Lex the tokens
     */
-    char buf[512]; 
-    int n;
 
-    while ((n = read(fd, buf, sizeof(buf))) > 0) { 
+    char c; 
+    int n; 
 
-        int s = 0; 
-        for (int i = 0; i < n; i++) { 
-            
-            if (! strchr("-\r\t\n./", buf[i])) { 
-                continue; 
-            }
-            
-            if (strchr("-\r\t\n./", buf[s])) { 
-                s = i + 1; 
-                continue; 
-            }
+    char buf[256]; 
+    int len; 
 
-            // Numeric string to inspect
-            int val = atoi(&buf[s]); 
-            if (val % 5 == 0 || val % 6 == 0) {
-                printf("%d\n", val); 
-            }
+    
 
-            // Reset start of next string 
-            s = i + 1; 
-        }
 
-    }
+  
 
-    close(fd);
 
-    exit(0); 
-}
+
+} 

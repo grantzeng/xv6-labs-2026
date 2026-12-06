@@ -42,3 +42,7 @@ Naive `sixfive` is mostly working but for some reason I can't read the last line
 
 ### 7:09pm 
 `sixfive` updated to use `strchr`
+
+
+### 11:03pm 
+`TODO`: Think about how you write this as a proper lexer, I don't really like my current solution. 
