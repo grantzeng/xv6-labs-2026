@@ -60,6 +60,104 @@ main(int argc, char *argv[])
 void
 memdump(char *fmt, char *data, int len)
 {
-  // Your code here.  `data` holds `len` valid bytes.
+
+  int remaining = len; 
+  int i = 0; 
+  char *ptr = data; 
+  
+  
+  while (fmt[i] != '\0') {
+    switch (fmt[i]) { 
+      case 'i': 
+        { 
+          int val;  
+          if (remaining - sizeof(int) < 0) { 
+            fprintf(2, "memdump not enough data for 'X'\n"); 
+            exit(1); 
+          }
+        
+          memcpy(&val, ptr, sizeof(int));
+          printf("%d\n", val); 
+        
+          remaining -= sizeof(int); 
+          ptr += sizeof(int); 
+        }
+        break; 
+      case 'p': 
+        {
+          long val; 
+          if (remaining - sizeof(long) < 0) { 
+            fprintf(2, "memdump: not enough data for 'X'\n"); 
+            exit(1); 
+          }
+
+          memcpy(&val, ptr, sizeof(long)); 
+          printf("%lx\n", val); 
+
+          remaining -= sizeof(long); 
+          ptr += sizeof(long); 
+        }      
+        break; 
+      case 'h':
+        {
+          short val; 
+          if (remaining - sizeof(short) < 0) { 
+            fprintf(2, "memdump: not enough data for 'X'\n"); 
+            exit(1); 
+          }
+
+          memcpy(&val, ptr, sizeof(short)); 
+          printf("%d\n", val); 
+
+          remaining -= sizeof(short); 
+          ptr += sizeof(short); 
+        }
+        break; 
+      case 'c':
+        {
+          char val; 
+          if (remaining - sizeof(char) < 0) { 
+            fprintf(2, "memdump: not enough data for 'X'\n"); 
+            exit(1); 
+          }
+          memcpy(&val, ptr, sizeof(char));
+          
+          printf("%c\n", val); 
+
+          remaining -= sizeof(char); 
+          ptr += sizeof(char); 
+        }
+
+        break;
+        
+      case 's':
+        {
+          // Next 64 bits contain an address to a string
+          uint64 raw_addr; 
+          if (remaining - sizeof(uint64) < 0) { 
+            fprintf(2, "memdump: not enough data for 'X'\n");
+            exit(1); 
+          } 
+
+          memcpy(&raw_addr, ptr, sizeof(raw_addr)); 
+          
+          printf("%s\n", (char *) raw_addr);
+          
+          remaining -= sizeof(uint64); 
+          ptr += sizeof(uint64); 
+        }
+        break;
+      case 'S':
+        // Print the rest of the string and exit
+        printf("%s\n", ptr); 
+        break; 
+      default: 
+        break; 
+    } 
+
+    i++; 
+  }
+
+
 
 }
