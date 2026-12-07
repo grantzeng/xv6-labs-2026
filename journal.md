@@ -46,3 +46,9 @@ Naive `sixfive` is mostly working but for some reason I can't read the last line
 
 ### 11:03pm 
 `TODO`: Think about how you write this as a proper lexer, I don't really like my current solution. 
+
+# 2026-12-07 Mon 
+### 1:19pm 
+I don't really like my current implementation of `sixfive` (basically it should be a small lexer) because the code looks too much like spaghetti for my tastes still. However, it works. 
+
+> TODO: See if you can write this code more expressively.  
