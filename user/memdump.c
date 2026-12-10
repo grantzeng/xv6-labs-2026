@@ -62,16 +62,15 @@ memdump(char *fmt, char *data, int len)
 {
 
   int remaining = len; 
-  int i = 0; 
   char *ptr = data; 
   
-  
+  int i = 0; 
   while (fmt[i] != '\0') {
     switch (fmt[i]) { 
       case 'i': 
         { 
           int val;  
-          if (remaining - sizeof(int) < 0) { 
+          if (remaining - (int) sizeof(int) < 0) { 
             fprintf(2, "memdump not enough data for 'X'\n"); 
             exit(1); 
           }
@@ -86,7 +85,7 @@ memdump(char *fmt, char *data, int len)
       case 'p': 
         {
           long val; 
-          if (remaining - sizeof(long) < 0) { 
+          if (remaining - (int) sizeof(long) < 0) { 
             fprintf(2, "memdump: not enough data for 'X'\n"); 
             exit(1); 
           }
@@ -101,7 +100,7 @@ memdump(char *fmt, char *data, int len)
       case 'h':
         {
           short val; 
-          if (remaining - sizeof(short) < 0) { 
+          if (remaining - (int) sizeof(short) < 0) { 
             fprintf(2, "memdump: not enough data for 'X'\n"); 
             exit(1); 
           }
@@ -116,7 +115,7 @@ memdump(char *fmt, char *data, int len)
       case 'c':
         {
           char val; 
-          if (remaining - sizeof(char) < 0) { 
+          if (remaining - (int) sizeof(char) < 0) { 
             fprintf(2, "memdump: not enough data for 'X'\n"); 
             exit(1); 
           }
@@ -134,7 +133,7 @@ memdump(char *fmt, char *data, int len)
         {
           // Next 64 bits contain an address to a string
           uint64 raw_addr; 
-          if (remaining - sizeof(uint64) < 0) { 
+          if (remaining - (int) sizeof(uint64) < 0) { 
             fprintf(2, "memdump: not enough data for 'X'\n");
             exit(1); 
           } 
@@ -148,7 +147,6 @@ memdump(char *fmt, char *data, int len)
         }
         break;
       case 'S':
-        // Print the rest of the string and exit
         printf("%s\n", ptr); 
         break; 
       default: 

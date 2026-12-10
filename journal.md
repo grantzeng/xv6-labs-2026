@@ -52,3 +52,21 @@ Naive `sixfive` is mostly working but for some reason I can't read the last line
 I don't really like my current implementation of `sixfive` (basically it should be a small lexer) because the code looks too much like spaghetti for my tastes still. However, it works. 
 
 > TODO: See if you can write this code more expressively.  
+
+### 6:53pm 
+`memdump` mostly an exercise in casting pointers etc. correctly
+
+### 7:09pm 
+Tomorrow, abstract out the repeated code. 
+
+
+# 2026-12-10 Thu 
+### 4:39pm 
+
+Things to do this afternoon: 
+- Refactor `memdump` (as a drill to check you know how to handle pointers) 
+- Stub `find`
+
+### 6:00pm 
+
+Get up early tomorrow and read the docs to implement `find`, you need to recap various bits of syntax first. It's a bit slow because you haven't written C by hand for a while
