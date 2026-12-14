@@ -70,3 +70,9 @@ Things to do this afternoon:
 ### 6:00pm 
 
 Get up early tomorrow and read the docs to implement `find`, you need to recap various bits of syntax first. It's a bit slow because you haven't written C by hand for a while
+
+
+
+# 2026-12-14 Mon
+### 5:10pm 
+Taking a _surprisingly_ long time to implement `find` from scratch, I think am just very rusty with C/Unix at the moment. I think it would be worth revisiting the tutorial problems from 1521. 

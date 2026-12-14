@@ -7,19 +7,26 @@
 
 
 void
-find(char *path, char *fname)
-{
+find(char *path, char *target)
+{   
 
 }
 
 int
 main(int argc, char *argv[])
 {
-    if (argc != 3) { 
-        fprintf(2, "usage: find <path> <filename>\n"); 
-        exit(1); 
+
+    switch (argc) {
+        case 3: 
+            find(argv[1], argv[2]); 
+            break; 
+        case 2: 
+            find(".", argv[1]); 
+            break;
+        default: 
+            fprintf(2, "usage: find [path] filename\n"); 
+            exit(1);  
     }
-
-
     
+    exit(0); 
 }
