@@ -72,7 +72,37 @@ Things to do this afternoon:
 Get up early tomorrow and read the docs to implement `find`, you need to recap various bits of syntax first. It's a bit slow because you haven't written C by hand for a while
 
 
-
 # 2026-12-14 Mon
 ### 5:10pm 
 Taking a _surprisingly_ long time to implement `find` from scratch, I think am just very rusty with C/Unix at the moment. I think it would be worth revisiting the tutorial problems from 1521. 
+
+
+```c
+
+
+// fstat retrieves information from teh inode  that a file descriptor refers to
+struct stat { 
+    int dev; 
+    uint ino; 
+    short type; // T_DIR | T_FILE | T_DEVICE 
+    short nlinks; //  
+    uint64 size; 
+}
+
+
+```
+
+
+`fstat` is the same as `stat` only you pass in the `fd` instead of 
+
+
+The other difficulty is that if I was writing in Python I'd've just solved this with `pathlib`, but here we're having to buffer and process the strings ourselves.
+
+
+
+### 6:04pm 
+I think for now, just implement traversal
+
+
+### 6:07pm 
+Come back after reading about `struct stat` and `struct dirent`. Basically you've forgotten all the file related stuff. 

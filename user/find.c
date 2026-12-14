@@ -6,10 +6,40 @@
 
 
 
-void
-find(char *path, char *target)
+int
+find(char *path, char *filename)
 {   
+    char buf[512]; 
+    int fd; 
+    struct dirent de; 
+    struct stat st; 
 
+
+    if ((fd = open(path, O_RDONLY)) < 0) { 
+        fprintf(2, "find: cannot open %s\n", path); 
+        return -1;  
+    }
+
+    if (fstat(fd, &st) < 0) {
+        fprintf(2, "find: cannot stat %s\n", path);  
+        close(fd); 
+        return; 
+    }
+
+    switch (st.type) { 
+        case T_DEVICE: 
+        case T_FILE: 
+            // Check match to file name 
+            break; 
+
+        case T_DIR: 
+            // Recurse on directories
+            break;
+    }
+
+
+    close(fd); 
+    return; 
 }
 
 int
@@ -27,6 +57,6 @@ main(int argc, char *argv[])
             fprintf(2, "usage: find [path] filename\n"); 
             exit(1);  
     }
-    
+
     exit(0); 
 }
