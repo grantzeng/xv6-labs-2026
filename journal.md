@@ -112,3 +112,9 @@ Come back after reading about `struct stat` and `struct dirent`. Basically you'v
 # 2026-12-19
 ### 12:29pm 
 I think for now: use the file system interface and see if you can at least do the traversal, before dealing with the string matching.
+
+
+
+### 12:56pm 
+
+The issue is possibly not understanding how to manipulate character buffers. I think `find` is an exercise in manipulating a buffer. 

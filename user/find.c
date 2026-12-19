@@ -7,15 +7,15 @@
 
 
 int
-find(char *path, char *filename, int i)
+find(char *path, char *filename)
 {   
-    printf("%d\n", i); 
-    // char buf[512]; 
+    
+    char buf[512]; 
+    char *p;
+    char *q;  
     int fd; 
     struct dirent de; 
     struct stat st; 
-    int n; 
-
 
     if ((fd = open(path, O_RDONLY)) < 0) { 
         fprintf(2, "find: cannot open %s\n", path); 
@@ -31,27 +31,36 @@ find(char *path, char *filename, int i)
     switch (st.type) { 
         case T_DEVICE: 
         case T_FILE:
-            // printf("%s\n", de.name); 
+            
+            printf("%s", path); 
+         
             break; 
 
         case T_DIR: 
-            /*
-                xv6 has no readdir/openddir so you have to handle this yourself
+            // NOTE: fs.h states that de.name might not end with a null!
+
+            if (strlen(path) + 1 + DIRSIZ + 1 > sizeof buf) { 
+                printf("find: path too long\n"); 
+                break; 
+            }
+
+
+            strcpy(buf, path); 
+            p = buf + strlen(buf);
+            *p++ = '/'; 
             
-            */
-            while ((n = read(fd, &de, sizeof de)) == sizeof de) { 
-                if (
-                    strcmp(de.name, ".") == 0 || 
-                    strcmp(de.name, "..") == 0
-                ) {
-                    // Avoid infinite recursion
+            while ((read(fd, &de, sizeof de)) == sizeof de) { 
+                if (strcmp(de.name, ".") == 0 || strcmp(de.name, "..") == 0) { 
                     continue; 
-                }
-                
-                printf("%s\n", de.name); 
-                find(de.name, filename, i + 1); 
-            } 
+                } 
             
+                memmove(de.name, p, DIRSIZ);
+                q = p + strlen(de.name);  
+                *q++ = '\0'; 
+
+                find(buf, filename); 
+            }
+
             break;
     }
 
@@ -66,10 +75,10 @@ main(int argc, char *argv[])
 
     switch (argc) {
         case 3: 
-            find(argv[1], argv[2], 0); 
+            find(argv[1], argv[2]); 
             break; 
         case 2: 
-            find(".", argv[1], 0); 
+            find(".", argv[1]); 
             break;
         default: 
             fprintf(2, "usage: find [path] filename\n"); 
