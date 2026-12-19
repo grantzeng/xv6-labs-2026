@@ -106,3 +106,9 @@ I think for now, just implement traversal
 
 ### 6:07pm 
 Come back after reading about `struct stat` and `struct dirent`. Basically you've forgotten all the file related stuff. 
+
+
+
+# 2026-12-19
+### 12:29pm 
+I think for now: use the file system interface and see if you can at least do the traversal, before dealing with the string matching.
